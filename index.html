@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- TOPIC: Introduction to WWW & HTML Standards (HTML5 document, UTF-8, responsive viewport) -->
+<title>HydroAlert | SDG 11 Sustainable Cities &amp; Computing Portfolio</title>
+<!-- Google Fonts: Instrument Serif (display/headings), Inter (UI/body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- External stylesheet and script (strict file separation, no inline CSS/JS) -->
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- TOPIC: World Wide Web Navigation & HTML Layout (semantic header + nav, anchor links) -->
+<header class="nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12c4-5 8-5 12 0s8 5 12 0M2 20c4-5 8-5 12 0s8 5 12 0"/></svg>HYDROALERT</a>
+  <nav class="pill" aria-label="Main">
+    <a href="#overview">1.0 Overview</a><a href="#systems-architecture">2.0 Architecture</a><a href="#hci-future">3.0 HCI &amp; Future</a>
+  </nav>
+  <a class="btn dark" href="#recommendations">Recommendations<i></i></a>
+</header>
+
+<main id="top">
+
+<!-- ================================================================ -->
+<!-- HERO: system title, course info, SDG badges                       -->
+<!-- ================================================================ -->
+<section class="hero">
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <h1><span>Hydro</span><span><em>Alert</em></span></h1>
+  <div class="hero-foot">
+    <p class="mission"><strong>Urban Flash Flood Monitoring &amp; Early Evacuation Portal.</strong> An IoT-enabled web platform that monitors urban river levels and rainfall in real time. CIS 1102 Introduction to Computing / CIS 1104 Human-Computer Interaction, Department of Computer, Information Sciences, and Mathematics, University of San Carlos.</p>
+    <ul class="badges">
+      <li><b>SDG 11</b>Sustainable Cities and Communities</li>
+      <li><b>Target 11.5</b>Reduce deaths and losses from water-related disasters</li>
+      <li><b>4 CS areas</b>SE, Databases, Networks, AI</li>
+      <li><b>3 users</b>DRRM, Engineers, Residents</li>
+    </ul>
+  </div>
+  <svg class="curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V60C240 0 480 0 720 50s480 70 720 0v70z" fill="#8FA9B0"/></svg>
+</section>
+
+<!-- ================================================================ -->
+<!-- SECTION 1: SYSTEM OVERVIEW & SDG ALIGNMENT                        -->
+<!-- ================================================================ -->
+<section id="overview" class="sec light">
+  <!-- 1.1 TOPIC: Areas of the Computer Science Discipline -->
+  <div class="row head fade"><h2><em>Why HydroAlert</em></h2>
+  <p>1.1 Traditional flood monitoring relies on manual water-level checks and delayed radio reports. During heavy rainstorms these delays leave low-lying and coastal communities very little time to evacuate safely. HydroAlert connects ultrasonic river-level sensors and rain gauges to a central web dashboard that triggers localized SMS and web evacuation alerts.</p></div>
+  <div class="folders">
+    <article class="folder fade"><h3>Software Engineering</h3><p>Designing a modular, easy-to-maintain HTML5/CSS3 web application and client-server workflow.</p></article>
+    <article class="folder fade"><h3>Database Systems</h3><p>Managing structured relational tables for real-time water-level logs, rainfall readings and evacuation zones.</p></article>
+    <article class="folder fade"><h3>Networking &amp; Distributed Systems</h3><p>Connecting field sensors to central cloud servers using wireless networks and standard HTTP/HTTPS web protocols.</p></article>
+    <article class="folder fade"><h3>Artificial Intelligence</h3><p>Supporting predictive flood forecasting and automated emergency alert drafting.</p></article>
+  </div>
+  <!-- System data-flow diagram from the case study (HTML/CSS only) -->
+  <ol class="chain fade" aria-label="System data flow">
+    <li>Ultrasonic River Sensor &amp; Rain Gauge</li><li class="ar">Wireless Mesh / HTTP POST</li>
+    <li>Nginx Web Server</li><li class="ar">SQL Query</li>
+    <li>MySQL Database (RDBMS)</li><li class="ar">HTTPS / HTML5 &amp; JSON</li>
+    <li>DRRM, Engineer &amp; Resident Web Browser</li>
+  </ol>
+</section>
+
+<!-- 1.2 TOPIC: Computer System Uses (users and core tasks) -->
+<section id="users" class="sec center">
+  <div class="dots l" aria-hidden="true"></div><div class="dots r" aria-hidden="true"></div>
+  <div class="fade"><h2><em>Who HydroAlert works for</em></h2>
+  <p class="sub">1.2 Target audience, user profiles and core tasks</p></div>
+  <div class="cols">
+    <div class="fade"><h3>DRRM Officers</h3><p><b>Moderate to High skill.</b> Monitor live river-level status maps, confirm critical flood warnings, and send localized SMS/web evacuation alerts to affected barangays.</p></div>
+    <div class="fade"><h3>Municipal Engineers</h3><p><b>High skill.</b> Check sensor health and battery status, review historical rainfall and water-level logs, and plan drainage improvements.</p></div>
+    <div class="fade"><h3>Coastal &amp; Low-Lying Residents</h3><p><b>Low to Moderate skill (mobile users).</b> View simple color-coded flood alerts for their neighborhood, receive SMS warnings, and locate the nearest open evacuation center.</p></div>
+    <div class="fade"><h3>Task Complexity</h3><p>Checking flood status is <b>low</b> complexity: one tap or one SMS. Sending an evacuation alert is <b>moderate</b>, with a two-step confirmation to avoid false alarms. Reviewing multi-month river logs is <b>higher</b>, reserved for engineers.</p></div>
+  </div>
+  <!-- 1.3 HCI Requirement: UN SDG Alignment Analysis (3 paragraphs) -->
+  <h3 class="subhead fade">1.3 UN SDG 11 Alignment Analysis</h3>
+  <div class="cols c3 left">
+    <div class="fade"><p>HydroAlert supports <b>SDG 11: Sustainable Cities and Communities</b>, focusing on reducing deaths, affected populations and economic losses from water-related disasters. As cities grow, concrete surfaces stop rainwater from draining naturally and urban rivers overflow quickly. Continuous sensor monitoring replaces slow manual checks and gives communities critical extra minutes to reach higher ground before floodwaters block roads.</p></div>
+    <div class="fade"><p>Beyond emergency alerts, the system helps city planners build safer neighborhoods over time. Historical rainfall and river-level data in a structured database let municipal engineers identify which districts flood most often and prioritize drainage repairs or flood walls where they are needed most.</p></div>
+    <div class="fade"><p>HydroAlert also promotes inclusive disaster preparedness. Pairing a lightweight web dashboard with localized SMS alerts ensures that residents with basic mobile phones or slow internet connections still receive clear, timely evacuation notices.</p></div>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- SECTION 2: COMPUTING & SYSTEMS ARCHITECTURE ANALYSIS              -->
+<!-- ================================================================ -->
+<section id="systems-architecture" class="sec">
+  <div class="row head fade"><h2>How do <em>we achieve this</em></h2>
+  <p>2.0 Computing and systems architecture: how raw sensor measurements become decisions, and the algorithms, data, hardware, software, database and network layers that carry them.</p></div>
+  <div class="grid2">
+
+    <!-- 2.1 TOPIC: Concepts & Definitions of Information Systems (Data -> Information -> Knowledge -> Wisdom) -->
+    <article class="glass wide fade"><span class="num">2.1</span><h3>Information Systems Hierarchy</h3>
+      <p>Information systems turn raw measurements into useful decisions.</p>
+      <table class="tbl"><thead><tr><th>Stage</th><th>HydroAlert Application</th></tr></thead><tbody>
+        <tr><td>Data (Raw Fact)</td><td>Sensor ID #07: Water level 88% of bank capacity, Rainfall 45 mm/hr, Time 21:15.</td></tr>
+        <tr><td>Information (Contextualized)</td><td>River Station #07 in District 4 has reached 88% capacity during heavy rain, crossing the critical flood threshold.</td></tr>
+        <tr><td>Knowledge (Actionable Insight)</td><td>When rainfall exceeds 40 mm/hr and Station #07 passes 85% capacity, nearby low-lying streets typically flood within 30 minutes.</td></tr>
+        <tr><td>Wisdom (Strategic Decision)</td><td>Broadcast an immediate evacuation SMS to District 4, open the local school shelter, and schedule river dredging for the dry season.</td></tr>
+      </tbody></table></article>
+
+    <!-- 2.2 TOPIC: Algorithms, Pseudocode & Flowcharting (flowchart, pre/code block, live JS simulation) -->
+    <article class="glass wide fade"><span class="num">2.2</span><h3>Algorithmic Logic, Pseudocode &amp; Flowchart</h3>
+      <p>A step-by-step algorithm validates incoming sensor readings, calculates a weighted flood risk score, and assigns the alert level.</p>
+      <div class="split">
+        <ol class="flow" aria-label="Logic flowchart">
+          <li class="t">START</li>
+          <li>INPUT sensor_id, zone_id, water_level_pct, rain_mm_hr</li>
+          <li class="d">water_level_pct &lt; 0 OR rain_mm_hr &lt; 0? <small>YES: RAISE "Invalid Data"</small></li>
+          <li>NO: Compute Weighted Risk Score: (water_level_pct × 0.70) + (rain_mm_hr × 0.30)</li>
+          <li class="d">risk_score ≥ 80 OR water_level_pct ≥ 90? <small>YES: Status = "EVACUATE", send SMS &amp; siren</small></li>
+          <li class="d">NO: risk_score ≥ 50? <small>YES: Status = "WARNING", update web dashboard</small></li>
+          <li>NO: Status = "NORMAL"</li>
+          <li>UPDATE Database (RiskScore, Status)</li>
+          <li class="t">END</li>
+        </ol>
+        <div class="code-block"><pre><code>BEGIN EvaluateFloodRisk
+INPUT sensor_id, zone_id, water_level_pct, rain_mm_hr
+
+// Step 1: Validate Input Data
+IF water_level_pct &lt; 0 OR rain_mm_hr &lt; 0 THEN
+  RAISE Error "Invalid Sensor Data"
+  RETURN "ERROR"
+ENDIF
+
+// Step 2: Calculate Weighted Flood Risk Score
+SET water_weight = 0.70
+SET rain_weight = 0.30
+SET risk_score = (water_level_pct * water_weight)
+               + (rain_mm_hr * rain_weight)
+
+// Step 3: Assign Alert Level
+IF risk_score &gt;= 80.0 OR water_level_pct &gt;= 90.0 THEN
+  SET alert_status = "EVACUATE"
+  CALL SendSMSAlert(zone_id, "CRITICAL: Evacuate to nearest shelter.")
+  CALL TriggerCommunitySiren(zone_id)
+ELSE IF risk_score &gt;= 50.0 THEN
+  SET alert_status = "WARNING"
+  CALL UpdateWebDashboard(zone_id, alert_status)
+ELSE
+  SET alert_status = "NORMAL"
+ENDIF
+
+// Step 4: Store Result in Database
+UPDATE Database
+SET RiskScore = risk_score, Status = alert_status
+WHERE SensorID = sensor_id
+RETURN alert_status
+END EvaluateFloodRisk</code></pre></div>
+      </div>
+      <!-- Interactive simulation of the same algorithm (see script.js) -->
+      <div class="sim"><label>Water level % <input id="inWater" type="number" value="75"></label>
+        <label>Rainfall mm/hr <input id="inRain" type="number" value="50"></label>
+        <button id="runSim" type="button">Evaluate</button><output id="simOut" aria-live="polite">Enter readings and evaluate.</output></div>
+    </article>
+
+    <!-- 2.3 TOPIC: Number Systems & Data Representation -->
+    <article class="glass fade"><span class="num">2.3</span><h3>Low-Level Data Representation</h3>
+      <p>Computers represent readings, addresses and settings in four number systems.</p>
+      <ul class="plain">
+        <li><b>Decimal (Base 10):</b> human-readable dashboard values, e.g. Water Level 88%, Rainfall 45 mm/hr.</li>
+        <li><b>Binary (Base 2):</b> sensor microcontroller status flags, e.g. 10000001 means power on and high-water trigger active.</li>
+        <li><b>Hexadecimal (Base 16):</b> hardware MAC addresses and CSS colors, e.g. Gateway MAC 3A:8F:C2:90:11:4B, Header Navy #0B4F6C.</li>
+        <li><b>Octal (Base 8):</b> Linux file permissions, e.g. chmod 755 grants read and execute access to public web folders.</li>
+        <li><b>Signed arithmetic (1's and 2's Complement):</b> coastal tide gauges can record levels below sea level, stored as 8-bit 2's Complement. For −5 cm: positive 5 is 00000101, invert all bits for 11111010, add 1 for <b>11111011</b>.</li>
+      </ul></article>
+
+    <!-- 2.4 TOPIC: Hardware Concepts (internal, external input/output devices) -->
+    <article class="glass fade"><span class="num">2.4</span><h3>Hardware Components &amp; Peripherals</h3>
+      <p>HydroAlert operates across field sensor nodes, central cloud servers and user devices.</p>
+      <table class="tbl"><tbody>
+        <tr><th>Internal</th><td>CPU: ARM Cortex on field nodes, multi-core Intel Xeon on cloud servers. RAM: 4GB on field gateways, 64GB on database servers. Storage: 32GB Flash on field nodes, 2TB SSD arrays on central servers. Motherboard: weatherproof circuit board connecting power, CPU and sensor ports.</td></tr>
+        <tr><th>External input</th><td>Ultrasonic distance sensors (river height), tipping-bucket rain gauges (rainfall), GPS modules (sensor location), keyboards and mobile touchscreens.</td></tr>
+        <tr><th>External output</th><td>DRRM command center monitors, resident smartphone screens, roadside LED flood-status indicators, community alert sirens/buzzers.</td></tr>
+      </tbody></table></article>
+
+    <!-- 2.5 TOPIC: Software Concepts (system, utility, application software) -->
+    <article class="glass wide fade"><span class="num">2.5</span><h3>Software Stack &amp; Application Categories</h3>
+      <div class="cols c3 left inner">
+        <div><h4>System Software</h4><p>Embedded Linux OS (Debian/Ubuntu) on field gateways and cloud servers, plus device drivers for ultrasonic sensors, rain gauges and GPS modules.</p></div>
+        <div><h4>Utility Software</h4><p>Automated database backup schedulers, Gzip log compression utilities, and ClamAV anti-virus scanners to keep the server secure and efficient.</p></div>
+        <div><h4>Application Software</h4><p><b>Infrastructure &amp; productivity:</b> Nginx Web Server, MySQL RDBMS and administrative reporting tools. <b>Web application:</b> the HydroAlert HTML5/CSS3 Web Portal for DRRM officers, engineers and residents.</p></div>
+      </div></article>
+
+    <!-- 2.6 TOPIC: Database Systems Approach (RDBMS vs flat files; schema shown with HTML tables) -->
+    <article class="glass wide fade"><span class="num">2.6</span><h3>Database Systems &amp; Data Modeling</h3>
+      <p>Flat-file systems such as plain text or CSV suffer from data redundancy, slow searching, and errors when multiple sensors write at the same time. HydroAlert uses a Relational Database Management System (RDBMS) with linked tables, Primary Keys (PK) and Foreign Keys (FK).</p>
+      <div class="cols c3 inner schema">
+        <table class="tbl"><caption>AlertZones</caption><tbody><tr><td>PK</td><td>ZoneID</td><td>INT</td></tr><tr><td></td><td>BarangayName</td><td>VARCHAR</td></tr><tr><td></td><td>EvacuationCenter</td><td>VARCHAR</td></tr></tbody></table>
+        <table class="tbl"><caption>Sensors</caption><tbody><tr><td>PK</td><td>SensorID</td><td>INT</td></tr><tr><td>FK</td><td>ZoneID</td><td>INT</td></tr><tr><td></td><td>RiverName</td><td>VARCHAR</td></tr><tr><td></td><td>Latitude</td><td>DECIMAL</td></tr><tr><td></td><td>Longitude</td><td>DECIMAL</td></tr></tbody></table>
+        <table class="tbl"><caption>FloodLogs</caption><tbody><tr><td>PK</td><td>LogID</td><td>INT</td></tr><tr><td>FK</td><td>SensorID</td><td>INT</td></tr><tr><td></td><td>WaterLevelPct</td><td>DECIMAL</td></tr><tr><td></td><td>RainMmHr</td><td>DECIMAL</td></tr><tr><td></td><td>AlertStatus</td><td>VARCHAR</td></tr><tr><td></td><td>Timestamp</td><td>DATETIME</td></tr></tbody></table>
+      </div>
+      <p>An RDBMS ensures <b>data integrity</b> (every flood log links to a valid sensor and barangay), <b>concurrency control</b> (many sensors and users read and write simultaneously without crashing) and <b>fast querying</b> during emergencies.</p></article>
+
+    <!-- 2.7 TOPIC: Basic Networking & WWW (topology, client-server, HTTP/HTTPS) -->
+    <article class="glass wide fade"><span class="num">2.7</span><h3>Computer Networks &amp; Web Architecture</h3>
+      <div class="cols c2 left inner">
+        <div><h4>Network Topology &amp; Types</h4><p>A <b>Hybrid Mesh-Star Topology</b>. River sensors communicate over a local wireless mesh to a neighborhood gateway, which sends data over a cellular Wide Area Network (WAN) to the central server. The DRRM office connects via a Local Area Network (LAN).</p></div>
+        <div><h4>Web Client-Server Model</h4><p>Browsers (Chrome, Firefox, Safari, Edge) are HTTP clients. They send GET requests over encrypted HTTPS to the Nginx Web Server to view the dashboard, while sensor gateways send POST requests to submit readings. HTTP/HTTPS transfers data across the network, and HTML5 is the markup language browsers use to display the page.</p></div>
+      </div></article>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- SECTION 3: HCI EVALUATION, SECURITY & FUTURE TECHNOLOGIES         -->
+<!-- ================================================================ -->
+<section id="hci-future" class="sec dark">
+  <!-- 3.1 HCI Requirement: Usability Principles Evaluation + WCAG 2.1 -->
+  <div class="panel fade">
+    <div class="statement"><h2>Turning raw river telemetry into <em>accessible, secure early warnings</em></h2>
+    <p class="sub">3.1 Usability principles evaluation</p>
+    <a class="btn white" href="#recommendations">See recommendations<i></i></a></div>
+    <ol class="outcomes">
+      <li><b>01</b><h3>Learnability</h3><p>New residents and volunteers understand flood status right away through clear color-and-text labels (Normal, Warning, Evacuate) and simple navigation menus.</p></li>
+      <li><b>02</b><h3>Efficiency</h3><p>DRRM officers verify a sensor reading and broadcast a barangay evacuation alert in just a few clicks, saving vital time during flash floods.</p></li>
+      <li><b>03</b><h3>Error Handling</h3><p>Input validation rejects impossible values such as negative water levels, and officers confirm before triggering community sirens, preventing false alarms.</p></li>
+      <li><b>04</b><h3>Satisfaction</h3><p>Fast-loading pages and clear "Last Updated" timestamps build public trust during storms.</p></li>
+    </ol>
+  </div>
+  <h3 class="subhead fade">WCAG 2.1 Accessibility Analysis</h3>
+  <div class="cols left">
+    <div class="fade"><h3>Visual</h3><p>All text and alert badges keep at least a 4.5:1 contrast ratio. Warnings never rely on color alone and always carry text labels for color-blind users.</p></div>
+    <div class="fade"><h3>Auditory</h3><p>Sound alarms on the portal are paired with visible on-screen banners and screen-reader labels so deaf or hard-of-hearing users get the same warning.</p></div>
+    <div class="fade"><h3>Motor</h3><p>All buttons, menus and links are fully keyboard-navigable, with large touch targets on mobile devices.</p></div>
+    <div class="fade"><h3>Cognitive</h3><p>Emergency instructions use plain, short sentences and clean semantic HTML headings (&lt;header&gt;, &lt;main&gt;, &lt;section&gt;, &lt;footer&gt;) to reduce confusion under stress.</p></div>
+  </div>
+
+  <!-- 3.2 TOPIC: Ethics, Security & Privacy (RA 10173, HTTPS/TLS, AES-256) -->
+  <h3 class="subhead fade">3.2 Cybersecurity, Privacy Laws &amp; IT Ethics</h3>
+  <p class="lead fade">HydroAlert follows the Philippine Data Privacy Act of 2012 (RA 10173) and the IT Code of Ethics.</p>
+  <div class="cards c3">
+    <article class="glass fade"><h3>Cybersecurity</h3><p>All network traffic uses HTTPS/TLS encryption for data in transit, and database records are protected with AES-256 encryption at rest.</p></article>
+    <article class="glass fade"><h3>Privacy &amp; Anonymization</h3><p>Resident phone numbers registered for SMS alerts are kept strictly private and stripped of Personally Identifiable Information (PII) before any statistics are shared in public reports.</p></article>
+    <article class="glass fade"><h3>Ethical Responsibility</h3><p>Sensor placement and alert delivery are audited to ensure fair, equal protection for both low-income riverside communities and commercial districts.</p></article>
+  </div>
+
+  <!-- 3.3 TOPIC: Emerging Tech & AI (Data Analytics, Generative AI, Agentic AI) -->
+  <h3 class="subhead fade">3.3 The Future of Computing: AI Systems &amp; Data Analytics</h3>
+  <p class="lead fade">Future versions of HydroAlert will integrate three modern computing technologies to improve urban flood safety.</p>
+  <div class="cards c3">
+    <article class="glass fade"><span class="num">01</span><h3>Data Analytics</h3><p><i>"The Information Detective"</i> analyzes multi-year rainfall and river-level logs to uncover seasonal flooding patterns and predict high-risk areas before typhoon season begins.</p></article>
+    <article class="glass fade"><span class="num">02</span><h3>Generative AI</h3><p><i>"The Creative Assistant"</i> automatically drafts clear, easy-to-read evacuation advisories and preparedness tips, translated into English, Tagalog and Cebuano for each neighborhood.</p></article>
+    <article class="glass fade"><span class="num">03</span><h3>Agentic AI</h3><p><i>"Autonomous Operational Agents"</i> monitor live river sensors, road closures and shelter capacity, suggest safer evacuation routes, and alert city dispatchers when a shelter becomes full.</p></article>
+  </div>
+
+  <!-- 3.4 HCI Requirement: System Synthesis + Prioritized Recommendations -->
+  <h3 id="recommendations" class="subhead fade">3.4 System Evaluation Synthesis &amp; Prioritized Recommendations</h3>
+  <p class="lead fade">HydroAlert shows how core computing concepts (information systems, algorithms, number systems, hardware/software layers, relational databases and web networking) work together to advance UN SDG 11. By turning raw river telemetry into accessible, secure early warnings, the platform helps protect urban lives and infrastructure.</p>
+  <div class="cards c3">
+    <article class="glass fade"><span class="num">01</span><h3>High priority: Offline Access</h3><p>Add Progressive Web App (PWA) offline caching so residents can still view saved flood hazard maps and evacuation center addresses when mobile internet is down during a storm.</p></article>
+    <article class="glass fade"><span class="num">02</span><h3>Medium priority: Agentic AI Routing</h3><p>Connect the alert dashboard with live shelter capacity data so AI agents can automatically direct residents away from full evacuation centers.</p></article>
+    <article class="glass fade"><span class="num">03</span><h3>Low priority: Power Optimization</h3><p>Upgrade field sensor microcontrollers to use low-power binary sleep states during dry weather, extending battery life on remote river stations.</p></article>
+  </div>
+</section>
+
+<!-- CLOSING BANNER -->
+<section class="closing">
+  <svg class="curve top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v40C1200 120 960 120 720 70S240 0 0 60z" fill="#4E6E78"/></svg>
+  <h2><em>Protecting urban lives and infrastructure</em> in support of UN SDG 11</h2>
+  <a class="btn white" href="#top">Back to top<i></i></a>
+  <canvas id="waves2" aria-hidden="true"></canvas>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#top">HYDROALERT</a>
+  <span>&copy; 2026 CIS 1102/1104 Final Project | Department of Computer, Information Sciences, and Mathematics, University of San Carlos</span>
+</footer>
+</body>
+</html>
