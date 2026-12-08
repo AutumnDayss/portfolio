@@ -147,3 +147,36 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   .sec{padding:80px 6vw}}
 /* Accessibility: respect reduced-motion preference */
 @media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* =====================================================================
+   15. FINAL POLISH: READABILITY & BUTTON FIX
+   (WCAG Visual: stronger contrast and slightly larger body text)
+   ===================================================================== */
+
+/* Fix: decorative canvases were covering the closing "Back to top" button
+   and swallowing its clicks. Let clicks pass through and lift the button. */
+#waves,#waves2{pointer-events:none}
+.closing .btn{z-index:2}
+
+/* Readability: solid dark backgrounds so light text never sits on the mist part of the page gradient */
+#systems-architecture{background:linear-gradient(180deg,var(--abyss),var(--slate) 50%,var(--abyss))}
+.center{background:linear-gradient(180deg,var(--slate),var(--abyss))}
+
+/* Readability: darker text on the light (mist) section and folder cards */
+.light .row p,.folder p{color:var(--ink)}
+.chain li.ar{color:var(--ink)}
+
+/* Readability: brighter, larger text on frosted-glass and dark areas */
+.mission{color:var(--pale);font-size:17px}
+.badges li{font-size:13px;color:var(--pale)}
+.row p,.sub,.lead{color:var(--pale)}
+.glass p,.glass li{color:var(--pale);font-size:16px;line-height:1.65}
+.cols p,.outcomes p{color:var(--pale);font-size:16px}
+.tbl{font-size:15px}
+.tbl th{color:var(--pale)}
+.flow{font-size:14px}
+.flow small{color:var(--ice)}
+.code-block{font-size:13.5px}
+.sim label,.sim output{font-size:15px}
+.outcomes b{color:var(--ice)}
+.footer-text,footer{font-size:14px}
